@@ -67,7 +67,6 @@ class Main(Gtk.Window):
         splScr.destroy()
 
         GUI.GUI(self, Gtk, GdkPixbuf, Gdk, th, fn)
-        # print(str(int(self.blur.get_value())/100))
 
     def on_apply_clicked(self, widget):
 
@@ -82,25 +81,31 @@ class Main(Gtk.Window):
             t.start()
 
     def set_lockscreen(self):
-        if len(self.res.get_active_text()) < 1:
-            command = ["betterlockscreen", "-u", self.image_path,
-                       "-b", str(int(self.blur.get_value())/100)]
-        else:
-            command = ["betterlockscreen", "-u", self.image_path,
-                       "-r", self.res.get_active_text(), "-b", str(int(self.blur.get_value())/100)]
+        command = fn.build_command(self.image_path, self.blur.get_value(),
+                                   self.res.get_active_id())
         try:
-            with fn.subprocess.Popen(command, bufsize=1, stdout=fn.subprocess.PIPE, universal_newlines=True) as p:
+            with fn.subprocess.Popen(command, bufsize=1,
+                                     stdout=fn.subprocess.PIPE,
+                                     stderr=fn.subprocess.STDOUT,
+                                     universal_newlines=True) as p:
+                last = ""
                 for line in p.stdout:
-                    GLib.idle_add(self.status.set_text, line.strip())
-            # fn.subprocess.call(command, shell=False)
-            GLib.idle_add(fn.show_in_app_notification, self,
-                          "Lockscreen set successfully")
-            GLib.idle_add(self.btnset.set_sensitive, True)
-            GLib.idle_add(self.status.set_text, "")
+                    line = fn.clean_output(line)
+                    if line:
+                        last = line
+                        GLib.idle_add(self.status.set_text, line)
+            if p.returncode == 0:
+                GLib.idle_add(fn.show_in_app_notification, self,
+                              "Lockscreen set successfully")
+                GLib.idle_add(self.status.set_text, "")
+            else:
+                print(" ".join(command))
+                GLib.idle_add(self.status.set_text,
+                              "ERROR: betterlockscreen failed: " + last)
         except Exception as e:
             print(e)
             GLib.idle_add(self.status.set_text, "ERROR: is betterlockscreen installed?")
-            GLib.idle_add(self.btnset.set_sensitive, True)
+        GLib.idle_add(self.btnset.set_sensitive, True)
 
     def on_item_clicked(self, widget, data):
         for x in data:

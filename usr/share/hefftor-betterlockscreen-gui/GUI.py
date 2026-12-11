@@ -120,33 +120,34 @@ def GUI(self, Gtk, GdkPixbuf, Gdk, th, fn):
     hbox5.pack_start(self.status, True, False, 0)
 
     # ==========================================================
-    #                       RESOLUTION
+    #                       DISPLAYS
     # ==========================================================
+    # betterlockscreen 4.x detects each monitor's resolution itself,
+    # so the old resolution list is replaced by a display mode.
     self.res = Gtk.ComboBoxText()
-    for x in fn.resolutions:
-        self.res.append_text(x)
-    self.res.set_active(12)
-    # self.res.set_text("1920x1080")
-    # self.res.set_width_chars(True)
-    self.res.set_size_request(100, 0)
-    label = Gtk.Label(label="Resolution")
+    for mode_id, text in fn.display_modes:
+        self.res.append(mode_id, text)
+    self.res.set_active_id("each")
+    self.res.set_tooltip_text("Fit the image to each display, "
+                              "or stretch one image across all of them")
+    label = Gtk.Label(label="Displays")
     hbox4.pack_start(label, False, False, 0)
     hbox4.pack_start(self.res, False, False, 0)
 
     hbox2.pack_start(hbox4, True, False, 0)
 
     # ==========================================================
-    #                       RESOLUTION
+    #                       BLUR
     # ==========================================================
-    ad1 = Gtk.Adjustment(value=100, lower=0, upper=100, step_increment=1,
-                        page_increment=100, page_size=0)
+    # passed to betterlockscreen --blur (its default is 1.0)
+    ad1 = Gtk.Adjustment(value=1.0, lower=0.1, upper=5.0, step_increment=0.1,
+                         page_increment=0.5, page_size=0)
 
     self.blur = Gtk.Scale(
         orientation=Gtk.Orientation.HORIZONTAL, adjustment=ad1)
-    self.blur.set_digits(0)
+    self.blur.set_digits(1)
     self.blur.set_hexpand(True)
     self.blur.set_draw_value(True)
-    # self.blur.set_has_origin(True)
     self.blur.set_size_request(100, 0)
     self.blur.set_valign(Gtk.Align.START)
     label = Gtk.Label(label="Blur intensity")

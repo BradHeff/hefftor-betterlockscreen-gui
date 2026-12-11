@@ -2,6 +2,7 @@
 # =                  Author: Brad Heffernan                       =
 # =================================================================
 import os
+import re
 import subprocess
 from gi.repository import GLib
 from os.path import expanduser
@@ -10,26 +11,13 @@ home = expanduser("~")
 base_dir = os.path.dirname(os.path.realpath(__file__))
 config = home + "/.config/hefftor-betterlockscreen-gui/"
 settings = "settings.conf"
-resolutions = [
-    "640x360",
-    "800x600",
-    "1024x768",
-    "1280x720",
-    "1280x800",
-    "1280x1024",
-    "1360x768",
-    "1366x768",
-    "1440x900",
-    "1536x864",
-    "1600x900",
-    "1680x1050",
-    "1920x1080",
-    "1920x1200",
-    "2048x1152",
-    "2560x1080",
-    "2560x1440",
-    "3440x1440",
-    "3840x2160"
+# betterlockscreen 4.x effects to cache. HefftorLinux locks with
+# "betterlockscreen -l dimblur" (sxhkd, polybar, hefflogout), so dimblur
+# must be generated; dim and blur are kept for "-l dim" and "-l blur".
+effects = "dim,blur,dimblur"
+display_modes = [
+    ("each", "Each display"),
+    ("span", "Span all displays"),
 ]
 # ================================================
 #                   GLOBALS
@@ -74,3 +62,19 @@ def close_in_app_notification(self):
     self.notification_revealer.set_reveal_child(False)
     GLib.source_remove(self.timeout_id)
     self.timeout_id = None
+
+
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
+def build_command(image_path, blur, display_mode):
+    """betterlockscreen 4.x command that caches the lock images."""
+    command = ["betterlockscreen", "-u", image_path,
+               "--fx", effects, "--blur", "%.1f" % blur]
+    if display_mode == "span":
+        command.append("--span")
+    return command
+
+
+def clean_output(line):
+    return ANSI_ESCAPE.sub("", line).strip()
