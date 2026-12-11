@@ -29,7 +29,7 @@ def GUI(self, Gtk, GdkPixbuf, Gdk, th, fn):
 
     self.notification_label = Gtk.Label()
 
-    pb_panel = GdkPixbuf.Pixbuf().new_from_file(base_dir + '/images/panel.png')
+    pb_panel = GdkPixbuf.Pixbuf.new_from_file(base_dir + '/images/panel.png')
     panel = Gtk.Image().new_from_pixbuf(pb_panel)
 
     overlayFrame = Gtk.Overlay()
@@ -43,7 +43,7 @@ def GUI(self, Gtk, GdkPixbuf, Gdk, th, fn):
     # ==========================================================
     #                       LOCATIONS
     # ==========================================================
-    lbl = Gtk.Label("Enter Location")
+    lbl = Gtk.Label(label="Enter Location")
     self.loc.set_size_request(280, 0)
     btnbrowse = Gtk.Button(label="...")
     btnsearch = Gtk.Button(label="Load")
@@ -60,7 +60,7 @@ def GUI(self, Gtk, GdkPixbuf, Gdk, th, fn):
     # ==========================================================
     #                       SEARCH
     # ==========================================================
-    lblS = Gtk.Label("Search")
+    lblS = Gtk.Label(label="Search")
     self.search.set_size_request(180, 0)
     btnsearcher = Gtk.Button(label="Search")
 
@@ -85,11 +85,11 @@ def GUI(self, Gtk, GdkPixbuf, Gdk, th, fn):
     pE2 = Gtk.EventBox()
     pE3 = Gtk.EventBox()
 
-    pbp2 = GdkPixbuf.Pixbuf().new_from_file_at_size(
+    pbp2 = GdkPixbuf.Pixbuf.new_from_file_at_size(
         os.path.join(base_dir, 'images/patreon.png'), 28, 28)
     pimage2 = Gtk.Image().new_from_pixbuf(pbp2)
 
-    pbp3 = GdkPixbuf.Pixbuf().new_from_file_at_size(
+    pbp3 = GdkPixbuf.Pixbuf.new_from_file_at_size(
         os.path.join(base_dir, 'images/paypal.png'), 28, 28)
     pimage3 = Gtk.Image().new_from_pixbuf(pbp3)
 
@@ -129,7 +129,7 @@ def GUI(self, Gtk, GdkPixbuf, Gdk, th, fn):
     # self.res.set_text("1920x1080")
     # self.res.set_width_chars(True)
     self.res.set_size_request(100, 0)
-    label = Gtk.Label("Resolution")
+    label = Gtk.Label(label="Resolution")
     hbox4.pack_start(label, False, False, 0)
     hbox4.pack_start(self.res, False, False, 0)
 
@@ -138,7 +138,8 @@ def GUI(self, Gtk, GdkPixbuf, Gdk, th, fn):
     # ==========================================================
     #                       RESOLUTION
     # ==========================================================
-    ad1 = Gtk.Adjustment(100, 0, 100, 1, 100, 0)
+    ad1 = Gtk.Adjustment(value=100, lower=0, upper=100, step_increment=1,
+                        page_increment=100, page_size=0)
 
     self.blur = Gtk.Scale(
         orientation=Gtk.Orientation.HORIZONTAL, adjustment=ad1)
@@ -148,7 +149,7 @@ def GUI(self, Gtk, GdkPixbuf, Gdk, th, fn):
     # self.blur.set_has_origin(True)
     self.blur.set_size_request(100, 0)
     self.blur.set_valign(Gtk.Align.START)
-    label = Gtk.Label("Blur intensity")
+    label = Gtk.Label(label="Blur intensity")
 
     hbox7.pack_start(label, False, False, 0)
     hbox7.pack_start(self.blur, False, False, 0)

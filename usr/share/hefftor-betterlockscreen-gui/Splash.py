@@ -8,7 +8,7 @@ base_dir = os.path.dirname(os.path.realpath(__file__))
 
 class splashScreen(Gtk.Window):
     def __init__(self):
-        Gtk.Window.__init__(self, Gtk.WindowType.POPUP, title='')
+        Gtk.Window.__init__(self, type=Gtk.WindowType.POPUP, title='')
         self.set_decorated(False)
         self.set_resizable(False)
         self.set_size_request(400, 150)
@@ -18,7 +18,7 @@ class splashScreen(Gtk.Window):
         self.add(main_vbox)
 
         self.image = Gtk.Image()
-        pimage = GdkPixbuf.Pixbuf().new_from_file_at_size(base_dir +
+        pimage = GdkPixbuf.Pixbuf.new_from_file_at_size(base_dir +
                                                           "/images/splash.png",
                                                           400, 200)
         self.image.set_from_pixbuf(pimage)

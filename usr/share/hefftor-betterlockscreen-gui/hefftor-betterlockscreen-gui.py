@@ -93,10 +93,12 @@ class Main(Gtk.Window):
                 for line in p.stdout:
                     GLib.idle_add(self.status.set_text, line.strip())
             # fn.subprocess.call(command, shell=False)
-            fn.show_in_app_notification(self, "Lockscreen set successfully")
+            GLib.idle_add(fn.show_in_app_notification, self,
+                          "Lockscreen set successfully")
             GLib.idle_add(self.btnset.set_sensitive, True)
             GLib.idle_add(self.status.set_text, "")
-        except:  # noqa
+        except Exception as e:
+            print(e)
             GLib.idle_add(self.status.set_text, "ERROR: is betterlockscreen installed?")
             GLib.idle_add(self.btnset.set_sensitive, True)
 
@@ -173,17 +175,20 @@ class Main(Gtk.Window):
             GLib.idle_add(self.status.set_text, "Loading images...")
             for image in images:
                 # fbchild = Gtk.FlowBoxChild()
-                pb = GdkPixbuf.Pixbuf().new_from_file_at_size(paths + "/" + image, 328, 328) # noqa
-                pimage = Gtk.Image()
-                pimage.set_name(paths + "/" + image)
-                pimage.set_from_pixbuf(pb)
-                # print(image)
-                # fbchild.add(pimage)
-                GLib.idle_add(self.fb.add,pimage)
-                pimage.show_all()
+                pb = GdkPixbuf.Pixbuf.new_from_file_at_size(paths + "/" + image, 328, 328) # noqa
+                # widgets must be created on the GTK main thread
+                GLib.idle_add(self.add_thumbnail, paths + "/" + image, pb)
         except Exception as e:
             print(e)
         GLib.idle_add(self.status.set_text, "")
+
+    def add_thumbnail(self, path, pb):
+        pimage = Gtk.Image()
+        pimage.set_name(path)
+        pimage.set_from_pixbuf(pb)
+        self.fb.add(pimage)
+        pimage.show_all()
+        return False
 
     def on_social_clicked(self, widget, event, link):
         t = th.Thread(target=self.weblink, args=(link,))
