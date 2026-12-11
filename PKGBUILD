@@ -1,4 +1,4 @@
-# Maintainer: Brad Heffernan <ph3onix83@gmail.com>
+# Maintainer: Brad Heffernan <brad.heffernan83@outlook.com>
 pkgname=hefftor-betterlockscreen-gui-git
 _gitname=hefftor-betterlockscreen-gui
 pkgver=1.0.r20.26e721e
@@ -13,7 +13,7 @@ optdepends=('xdg-utils: open the Patreon and donation links')
 provides=("${_gitname}")
 conflicts=("${_gitname}")
 replaces=('hefftor-skel-app-git' 'hefftor-skelap-git')
-source=("${_gitname}::git+${url}.git")
+source=("${_gitname}::git+ssh://git@github.com/BradHeff/${_gitname}.git")
 sha256sums=('SKIP')
 
 pkgver() {
