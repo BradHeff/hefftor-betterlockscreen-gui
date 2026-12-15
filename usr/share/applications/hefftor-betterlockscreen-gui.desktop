@@ -1,12 +1,13 @@
 [Desktop Entry]
-Name=Betterlockscreen GUI
-GenericName=Betterlockscreen GUI Changer App
-X-GNOME-FullName=Betterlockscreen GUI Changer App
-Comment=Application for Changing betterlockscreen
+Name=Lock Screen
+GenericName=Lock screen picture
+X-GNOME-FullName=Hefftor Lock Screen
+Comment=Choose the picture and effect shown when the screen locks
 Exec=hefftor-betterlockscreen-gui
 Icon=hefftorlinux
 Terminal=false
 Type=Application
-Categories=GTK;Settings;Security;X-GNOME-Settings-Panel;X-GNOME-SystemSettings;X-Unity-Settings-Panel;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;
-Keywords=hefftor;tool;twm;color;
+Categories=GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;
+Keywords=hefftor;betterlockscreen;lock;wallpaper;
 StartupNotify=true
+StartupWMClass=com.hefftorlinux.LockScreen
