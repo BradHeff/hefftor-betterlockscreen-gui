@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec python3 /usr/share/hefftor-betterlockscreen-gui/hefftor-betterlockscreen-gui.py "$@"
+exec python3 /usr/lib/hefftor-betterlockscreen-gui/main.py "$@"
